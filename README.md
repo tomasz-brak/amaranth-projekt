@@ -31,4 +31,7 @@ Once installed, building and flashing the bitstream to the board is straightforw
 ```bash
 uv run hello-amaranth
 quartus_pgm -c "USB-Blaster [1-2]" -m jtag -o "p;build/top.sof"
+# Windows
+quartus_pgm -c "USB-Blaster [USB-0]" -m jtag -o "p;build/top.sof"
+
 ```
