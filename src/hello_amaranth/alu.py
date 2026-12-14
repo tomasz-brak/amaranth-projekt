@@ -22,7 +22,33 @@ class ALU(Elaboratable):
             with m.Case(Operation.SUB): m.d.comb += res.eq(self.a - self.b)
             with m.Case(Operation.NAND): m.d.comb += res.eq(~(self.a & self.b))
             with m.Case(Operation.NOR): m.d.comb += res.eq(~(self.a | self.b))
+            with m.Case(Operation.XNOR): m.d.comb += res.eq(~(self.a ^ self.b))
             with m.Case(Operation.SHR): m.d.comb += res.eq(self.a >> 1)
+
+
+            # MIN
+            with m.Case(Operation.MIN):
+                with m.If(self.a < self.b):
+                    m.d.comb += res.eq(self.a)
+                with m.Else():
+                    m.d.comb += res.eq(self.b)
+
+            # MAX
+            with m.Case(Operation.MAX):
+                with m.If(self.a > self.b):
+                    m.d.comb += res.eq(self.a)
+                with m.Else():
+                    m.d.comb += res.eq(self.b)
+
+
+
+        # ABS
+            with m.Case(Operation.ABS):
+                with m.If(self.a < 0):
+                    m.d.comb += res.eq(-self.a)
+                with m.Else():
+                    m.d.comb += res.eq(self.a)
+
             with m.Default(): m.d.comb += res.eq(self.a)
 
         m.d.comb += self.y.eq(res[0:16])
