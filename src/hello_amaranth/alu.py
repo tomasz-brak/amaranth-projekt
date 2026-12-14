@@ -21,6 +21,7 @@ class ALU(Elaboratable):
             with m.Case(Operation.ADD): m.d.comb += res.eq(self.a + self.b)
             with m.Case(Operation.SUB): m.d.comb += res.eq(self.a - self.b)
             with m.Case(Operation.NAND): m.d.comb += res.eq(~(self.a & self.b))
+            with m.Case(Operation.NOR): m.d.comb += res.eq(~(self.a | self.b))
             with m.Case(Operation.SHR): m.d.comb += res.eq(self.a >> 1)
             with m.Default(): m.d.comb += res.eq(self.a)
 

@@ -16,6 +16,7 @@ class Operation(enum.IntEnum , shape=8):
     POP=11
     PASS_A=12
     PASS_B=13
+    NOR = 14
 
 
 
