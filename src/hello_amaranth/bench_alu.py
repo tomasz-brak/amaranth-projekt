@@ -28,6 +28,22 @@ async def bench(ctx: SimulatorContext):
     ctx.set(dut.ldf, 1)
     await ctx.tick().repeat(1)
 
+    # Test MIN (-5 oraz 10 -> wynik ma być -5)
+    ctx.set(dut.opSelect, Operation.MIN)
+    ctx.set(dut.a, -5)
+    ctx.set(dut.b, 10)
+    ctx.set(dut.ldf, 1)
+    await ctx.tick().repeat(1)
+
+    # Test MAX (-5 oraz 10 -> wynik ma być 10)
+    ctx.set(dut.opSelect, Operation.MAX)
+    await ctx.tick().repeat(1)
+
+    # Test ABS (z -12 -> wynik ma być 12)
+    ctx.set(dut.opSelect, Operation.ABS)
+    ctx.set(dut.a, -12)
+    await ctx.tick().repeat(1)
+
 if __name__ == "__main__":
     sim = Simulator(dut)
     sim.add_clock(Period(MHz=1))
